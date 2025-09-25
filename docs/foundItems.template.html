@@ -1,0 +1,13 @@
+<div ng-if="loading" class="loader" style="display: block;"></div>
+<div ng-if="!loading && narrowedDown && foundItems.length === 0">
+  <p>Nothing found</p>
+</div>
+<div ng-if="!loading && foundItems.length > 0">
+  <h2>Found Items:</h2>
+  <ul>
+    <li ng-repeat="item in foundItems">
+      {{ item.name }} ({{ item.short_name }}) - {{ item.description }}
+      <button ng-click="onRemove({item: $index})">Don't want this one!</button>
+    </li>
+  </ul>
+</div>
